@@ -1,0 +1,62 @@
+# Venue-safety thresholds for the CrowdFlow Decision Support System.
+#
+# IMPORTANT: these values are illustrative defaults for the demo venue in
+# configs/example_venue.json. They are NOT universal safety truths. Per the
+# project safety requirements, every threshold in this file must be reviewed
+# and adjusted by a qualified venue-safety professional for the specific
+# venue, crowd type, and event before any non-demo use.
+
+density:
+  # people per square meter
+  low_max: 1.5
+  medium_max: 2.5
+  high_max: 3.5
+  # >= high_max is critical
+
+flow:
+  # inflow(min) - outflow(min) sustained above this bumps risk one level
+  inflow_outflow_imbalance_per_minute: 8.0
+  # average speed (m/s) below this, combined with elevated density, is a
+  # crowd-crush precursor signal (contributing factor, not sole trigger)
+  low_speed_mps: 0.3
+
+queue:
+  # queue length (people) considered a contributing risk factor
+  warning_length: 25
+  critical_length: 60
+
+capacity:
+  # fraction of an edge's maximum_people considered "at capacity"
+  edge_capacity_warning_fraction: 0.85
+  edge_capacity_critical_fraction: 1.0
+
+hysteresis:
+  # number of consecutive ticks a new (worse OR better) risk level must
+  # persist before the reported risk_level actually changes, to avoid
+  # flapping between levels on single noisy frames
+  ticks_required_to_escalate: 2
+  ticks_required_to_deescalate: 3
+
+confidence:
+  # minimum detector confidence for a single detection to count toward
+  # zone occupancy estimates
+  min_detection_confidence: 0.4
+  # data quality degrades to "degraded" (not yet "stale") below this
+  # fraction of expected camera coverage for a zone
+  min_camera_coverage_fraction: 0.5
+
+routing_cost_weights:
+  # edge_cost = distance_cost*w_distance + density_cost*w_density
+  #           + capacity_penalty*w_capacity + queue_delay_cost*w_queue
+  #           + risk_penalty*w_risk + closure_penalty*w_closure
+  # All *_cost / *_penalty terms are normalized to roughly [0, 1] before
+  # weighting so distance cannot silently dominate every other factor.
+  w_distance: 1.0
+  w_density: 2.0
+  w_capacity: 2.5
+  w_queue: 1.5
+  w_risk: 3.0
+  w_closure: 1000.0 # effectively excludes the edge rather than just penalizing it
+
+staleness:
+  stale_after_seconds: 15.0

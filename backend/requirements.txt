@@ -1,0 +1,17 @@
+# Core backend dependencies for the CrowdFlow Decision Support System MVP.
+# ML/CV dependencies (torch, ultralytics, opencv) are intentionally kept in
+# requirements-ml.txt: they are large downloads and are optional for running
+# the API, routing, simulation, and test suite with mock/synthetic detectors.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+networkx>=3.3,<4.0
+numpy>=1.26,<2.3
+PyYAML>=6.0,<7.0
+websockets>=12.0,<14.0
+python-multipart>=0.0.9
+
+# Testing
+pytest>=8.2,<9.0
+httpx>=0.27,<1.0

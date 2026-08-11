@@ -1,0 +1,12 @@
+# Optional ML/CV dependencies for real (non-mock, non-synthetic) perception.
+# Install only when you intend to run the Ultralytics YOLO detector adapter
+# against real video/image input. Not required for the API, routing engine,
+# simulation, risk engine, or test suite.
+#
+# These are large downloads (PyTorch in particular). See docs/model-card.md
+# for the specific model checkpoint this project expects and how to obtain it
+# — no checkpoint is downloaded automatically by this codebase.
+torch>=2.2,<3.0
+ultralytics>=8.2,<9.0
+opencv-python-headless>=4.9,<5.0
+huggingface_hub>=0.23,<1.0

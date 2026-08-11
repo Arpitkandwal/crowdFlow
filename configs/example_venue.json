@@ -1,0 +1,32 @@
+{
+  "venue_id": "demo-arena-01",
+  "name": "Demo Arena (Synthetic)",
+  "nodes": [
+    { "id": "gate-a", "name": "Gate A", "type": "gate", "x": 0, "y": 0, "capacity_per_minute": 120, "is_emergency_exit": false, "is_open": true },
+    { "id": "gate-b", "name": "Gate B", "type": "gate", "x": 100, "y": 0, "capacity_per_minute": 120, "is_emergency_exit": false, "is_open": true },
+    { "id": "concourse-1", "name": "Concourse 1", "type": "corridor", "x": 25, "y": 20, "capacity_per_minute": 200, "is_emergency_exit": false, "is_open": true },
+    { "id": "concourse-2", "name": "Concourse 2", "type": "corridor", "x": 75, "y": 20, "capacity_per_minute": 200, "is_emergency_exit": false, "is_open": true },
+    { "id": "junction-central", "name": "Central Junction", "type": "junction", "x": 50, "y": 35, "capacity_per_minute": 250, "is_emergency_exit": false, "is_open": true },
+    { "id": "concession-1", "name": "Concession Stand 1", "type": "concession", "x": 50, "y": 15, "capacity_per_minute": 60, "is_emergency_exit": false, "is_open": true },
+    { "id": "waiting-1", "name": "Waiting Area 1", "type": "waiting_area", "x": 50, "y": 50, "capacity_per_minute": 150, "is_emergency_exit": false, "is_open": true },
+    { "id": "stair-1", "name": "Stair 1", "type": "stair", "x": 30, "y": 65, "capacity_per_minute": 90, "is_emergency_exit": false, "is_open": true },
+    { "id": "stair-2", "name": "Stair 2", "type": "stair", "x": 70, "y": 65, "capacity_per_minute": 90, "is_emergency_exit": false, "is_open": true },
+    { "id": "exit-main", "name": "Main Exit", "type": "exit", "x": 50, "y": 90, "capacity_per_minute": 300, "is_emergency_exit": true, "is_open": true },
+    { "id": "exit-emergency-west", "name": "Emergency Exit West", "type": "exit", "x": 5, "y": 65, "capacity_per_minute": 180, "is_emergency_exit": true, "is_open": true },
+    { "id": "checkpoint-1", "name": "Security Checkpoint 1", "type": "checkpoint", "x": 12, "y": 10, "capacity_per_minute": 80, "is_emergency_exit": false, "is_open": true }
+  ],
+  "edges": [
+    { "id": "e-gate-a-checkpoint", "from_node": "gate-a", "to_node": "checkpoint-1", "length_meters": 15, "width_meters": 4, "maximum_people": 40, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-checkpoint-concourse1", "from_node": "checkpoint-1", "to_node": "concourse-1", "length_meters": 20, "width_meters": 4, "maximum_people": 45, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-gate-b-concourse2", "from_node": "gate-b", "to_node": "concourse-2", "length_meters": 30, "width_meters": 5, "maximum_people": 55, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-concourse1-junction", "from_node": "concourse-1", "to_node": "junction-central", "length_meters": 28, "width_meters": 5, "maximum_people": 55, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-concourse2-junction", "from_node": "concourse-2", "to_node": "junction-central", "length_meters": 28, "width_meters": 5, "maximum_people": 55, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-junction-concession1", "from_node": "junction-central", "to_node": "concession-1", "length_meters": 20, "width_meters": 3, "maximum_people": 25, "walking_speed_mps": 1.0, "is_open": true, "is_bidirectional": true, "is_emergency_route": false, "is_blocked": false },
+    { "id": "e-junction-waiting1", "from_node": "junction-central", "to_node": "waiting-1", "length_meters": 15, "width_meters": 6, "maximum_people": 70, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-waiting1-stair1", "from_node": "waiting-1", "to_node": "stair-1", "length_meters": 22, "width_meters": 4, "maximum_people": 40, "walking_speed_mps": 1.0, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-waiting1-stair2", "from_node": "waiting-1", "to_node": "stair-2", "length_meters": 22, "width_meters": 4, "maximum_people": 40, "walking_speed_mps": 1.0, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-stair1-exit-emergency-west", "from_node": "stair-1", "to_node": "exit-emergency-west", "length_meters": 26, "width_meters": 3, "maximum_people": 35, "walking_speed_mps": 1.0, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-stair2-exit-main", "from_node": "stair-2", "to_node": "exit-main", "length_meters": 26, "width_meters": 6, "maximum_people": 70, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false },
+    { "id": "e-waiting1-exit-main", "from_node": "waiting-1", "to_node": "exit-main", "length_meters": 42, "width_meters": 6, "maximum_people": 70, "walking_speed_mps": 1.2, "is_open": true, "is_bidirectional": true, "is_emergency_route": true, "is_blocked": false }
+  ]
+}

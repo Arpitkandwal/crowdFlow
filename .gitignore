@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Model weights (never commit real checkpoints)
+models/*.pt
+models/*.onnx
+models/*.pth
+
+# Env
+.env
+backend/.env
+
+# OS
+.DS_Store
+
+# Playwright / test artifacts
+frontend/test-results/
+frontend/playwright-report/
